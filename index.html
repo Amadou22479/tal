@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALL BOIDE ET FRÈRE - Vente de Téléphones en Guinée</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff9900;
+            --secondary: #0088cc;
+            --accent: #cc0000;
+            --dark: #222;
+            --light: #f8f9fa;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ff9900, #0088cc, #cc0000, #222);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.7);
+        }
+
+        .logo-img img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .logo-subtext {
+            font-size: 0.9rem;
+            color: var(--light);
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+            background: #ffaa33;
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            position: relative;
+        }
+
+        .product-image img {
+            max-width: 90%;
+            max-height: 200px;
+            object-fit: contain;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .rating i {
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .rating i.active {
+            color: #ffc107;
+        }
+
+        .buy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .buy-btn:hover {
+            background: #e58900;
+        }
+
+        /* Management Section */
+        .management {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .management-title {
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .manager-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .manager-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .manager-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .manager-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .manager-content {
+            padding: 20px;
+        }
+
+        .manager-name {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .manager-position {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        /* Accessories Section */
+        .accessories {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 极速0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .accessories-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .accessories-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .accessory-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .accessory-card:hover {
+            transform: translateY(-5极速px);
+        }
+
+        .accessory-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+            padding: 15px;
+        }
+
+        .accessory-image img {
+            max-width: 90%;
+            max-height: 150px;
+            object-fit: contain;
+        }
+
+        .accessory-content {
+            padding: 20px;
+        }
+
+        .accessory-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .accessory-price {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* Partners Section */
+        .partners {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .partners-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .partners-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200极速px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .partner-card {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .partner-image {
+            height: 120极速px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .partner-image img {
+            max-width: 90%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonials-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark);
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .testimonials-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(255, 153, 0, 0.1);
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .testimonial-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1极速fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .about-features {
+            margin-top: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20极速px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 50px 0 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul极速 li a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+极速         margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .cart-items {
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15极速px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .cart-item-image img {
+            max-width: 90%;
+            max-height: 70px;
+            object-fit: contain;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .cart-item-remove {
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .cart-item-remove:hover {
+            color: var(--accent);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #e58900;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .management-grid, .accessories-grid, .partners-grid, .testimonials-grid, .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Real-time notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.5s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Review Form */
+        .review-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-form h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5极速px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #e58900;
+        }
+
+        /* Filter buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 3D effect for product images */
+        .product-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-3d {
+            transform: rotateY(15deg) rotateX(5deg);
+        }
+
+        /* Price comparison */
+        .price-comparison {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            gap: 10px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .discount-badge {
+            background: var(--accent);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* New logo style */
+        .logo-3d {
+            transform: perspective(500px) rotateY(10deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #ff9900, #ff6600);
+            padding: 10px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-3d .main-text {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .logo-3d .sub-text {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Category sections */
+        .category-section {
+            margin: 60px 0;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .category-subtitle {
+            color: #ddd;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-img">
+                    <!-- Nouveau logo amélioré en 3D -->
+                    <div class="logo-3d">
+                        <div class="main-text">TALL BOIDE</div>
+                        <div class="sub-text">ET FRÈRE</div>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-main">TALL BOIDE ET FRÈRE</div>
+                    <div class="logo-subtext">Votre partenaire en téléphonie</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#produits">Produits</a></li>
+                    <li><a href="#accessoires">Accessoires</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon极速" id="cartIcon">
+                <i class="fas fa-shopping-cart fa-2x"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <h1>Votre Boutique de Téléphones en Guinée</h1>
+            <p>Découvrez les meilleurs smartphones et accessoires électroniques aux prix les plus compétitifs de Conakry</p>
+            <a href="#produits" class="cta-button">Voir nos produits <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- iPhone Series -->
+    <section class="container category-section" id="iphone">
+        <div class="category-header">
+            <h2 class="category-title">Série iPhone</h2>
+            <p class="category-subtitle">Découvrez la gamme complète des smartphones Apple iPhone</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="iphone-all">Tous les iPhone</button>
+            <button class="filter-btn" data-filter="iphone-pro">iPhone Pro</button>
+            <button class="filter-btn" data-filter="iphone-standard">iPhone Standard</button>
+            <button class="filter-btn" data-filter="iphone-se">iPhone SE</button>
+        </div>
+        
+        <div class="products" id="iphoneContainer">
+            <!-- iPhone products will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Samsung Series -->
+    <section class="container category-section" id="samsung">
+        <div class="category-header">
+            <h2 class="category-title">Série Samsung</h2>
+            <p class="category-subtitle">Explorez la gamme complète des smartphones Samsung</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="samsung-all">Tous les Samsung</button>
+            <button class="filter-btn" data-filter="samsung-note">Série Note</button>
+            <button class="filter-btn" data-filter="samsung-s">Série S</button>
+            <button class="filter-btn" data-filter="samsung-a">Série A</button>
+            <button class="filter-btn" data-filter="samsung-z">Série Z</button>
+        </div>
+        
+        <div class="products" id="samsungContainer">
+            <!-- Samsung products will be dynamically added here -->
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section class="container" id="accessoires">
+        <div class="accessories">
+            <h2 class="accessories-title">Nos Accessoires Électroniques</h2>
+            
+            <div class="accessories-grid" id="accessoriesContainer">
+                <!-- Accessories will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Section -->
+    <section class="container">
+        <div class="management">
+            <h2 class="management-title">Notre Équipe de Direction</h2>
+            
+            <div class="management-grid">
+                <div class="manager-card">
+                    <div class="manager-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="MAMADOU MACKY TALL">
+                    </div>
+                    <div class="manager-content">
+                        <h3 class="manager-name">MAMADOU MACKY TALL</h3>
+                        <p class="manager-position">Fondateur & PDG</p>
+                        <p>Visionnaire et entrepreneur accompli, M. Tall a bâti TALL BOIDE ET FRÈRE depuis ses débuts.</p>
+                    </div>
+                </div>
+                
+                <div class="manager-card">
+                    <div class="manager-image">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfH极速8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="IBRAHIMA BALDE">
+                    </div>
+                    <div class="manager-content">
+                        <h3 class="manager-name">IBRAHIMA BALDE</h3>
+                        <p class="manager-position">Gérant Principal</p>
+                        <p>Expert en gestion d'entreprise avec plus de 10 ans d'expérience dans le secteur de la téléphonie.</p>
+                    </div>
+                </div>
+                
+                <div class="manager-card">
+                    <div class="manager-image">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="AMADOU TIDIANE TALL">
+                    </极速div>
+                    <div class="manager-content">
+                        <h3 class="manager-name">AMADOU TIDIANE TALL</h3>
+                        <p class="manager-position">Directeur Créatif</p>
+                        <p>Créateur visionnaire à l'origine de l'identité unique de TALL BOIDE ET FRÈRE.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="container">
+        <div class="partners">
+            <h2 class="partners-title">Nos Partenaires</h2>
+            
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-image">
+                        <img src="https://seeklogo.com/images/O/oraimo-logo-8568AFC3C-seeklogo.com.png" alt="Oraimo">
+                    </div>
+                    <h3>Oraimo</h3>
+                    <p>Accessoires mobiles</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-image">
+                        <img src="https://www.logo.wine/a/logo/Calux/Calux极速-Logo.wine.svg" alt="Calux" style="background-color: #fff; padding: 10px; border-radius: 5px;">
+                    </div>
+                    <h3>Calux</h3>
+                    <p>Électronique grand public</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-image">
+                        <img src="https://www.freepnglogos.com/uploads/samsung-logo-10.png" alt="Samsung">
+                    </div>
+                    <h3>Samsung</h3>
+                    <p>Smartphones & tablettes</p>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-image">
+                        <img src="https://www.freepnglogos.com/uploads/apple-logo-png/apple-logo-png-dallas-shootings-don-add-are-speech-zones-used-4.png" alt="Apple">
+                    </div>
+                    <h3>Apple</h3>
+                    <p>iPhone & iPad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="container">
+        <div class="testimonials">
+            <h2 class="testimonials-title">Ce Que Disent Nos Clients</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">J'ai acheté mon iPhone 13 Pro Max chez TALL BOIDE ET FRÈRE et je suis très satisfait. Le service est excellent et les prix sont imbattables à Conakry.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Moussa Camara</h4>
+                            <p>Client fidèle</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Les accessoires Oraimo sont de très bonne qualité et le personnel est très compétent. Je recommande vivement cette boutique.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Aïssatou Diallo</h4>
+                            <p>Étudiante</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">J'ai acheté un Samsung S22 Ultra pour mon entreprise. Livraison rapide et produit authentique. Je reviendrai pour mes futurs achats.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="https极速://randomuser.me/api/portraits/men/67.jpg" alt="Client">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Abdoulaye Bah</h4>
+                            <p>Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-form">
+                <h3>Laissez votre avis</h3>
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Votre email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Votre avis</label>
+                    <textarea id="message" placeholder="Dites-nous ce que vous pensez de nos produits et services"></textarea>
+                </div>
+                <button class="submit-btn">Envoyer</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="apropos">
+        <div class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>À Propos de TALL BOIDE ET FRÈRE</h2>
+                    <p>Fondée en 2010, TALL BOIDE ET FRÈRE est devenue l'une des boutiques de téléphonie les plus réputées de Guinée. Nous nous spécialisons dans la vente de smartphones de haute qualité, d'accessoires électroniques et de services connexes.</p>
+                    <p>Notre mission est de fournir à nos clients les dernières technologies à des prix abordables, avec un service client exceptionnel et une garantie sur tous nos produits.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Produits 100% authentiques avec garantie</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Livraison gratuite à Conakry pour les commandes supérieures à 1 000 000 GNF</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Service après-vente exceptionnel</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Paiement sécurisé et multiple options de paiement</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Notre boutique" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <div class="contact">
+            <h2 class="section-title">Contactez-Nous</h2>
+            
+            <div class极速="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Notre Adresse</h3>
+                    <p>Rue KA 034, Kaloum<br>Conakry, Guinée</p>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Numéro de Téléphone</h3>
+                    <p>+224 623 00 00 00</p>
+                    <p>+224 657 00 00 00</p>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</极速h3>
+                    <p>info@tallboide.com</p>
+                    <p>ventes@tallboide.com</p>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Heures d'Ouverture</h3>
+                    <p>Lundi - Samedi: 8h00 - 20h00</p>
+                    <p>Dimanche: 10h00 - 18极速h00</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1637.288531890917!2d-13.712741!3d9.509583!2m3!1f0!2f0!3f0!3m2极速!1i1024!2i768!4f13.1!3m极速3!1m2!1s0xf0a5a961d4dffff%3A0x8e2a0e4b01d5b41!2sKaloum%2C%20Conakry%2C%20Guinea!5e0!3m2!1sen!2sus!4v1651234567890!5m2!1sen!2sus" width="100%" height="400" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TALL BOIDE ET FRÈRE</h3>
+                    <p>Votre partenaire de confiance pour tous vos besoins en téléphonie et électronique en Guinée.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></极速a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#produits">Produits</a></li>
+                        <li><a href="#accessoires">Accessoires</a></li>
+                        <li><a href="#apropos">À Propos</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Catégories</h3>
+                    <ul>
+                        <li><a href="#">iPhone</a></li>
+                        <li><a href="#">Samsung</a></li>
+                        <li><a href="#">Oraimo</a></li>
+                        <li><a href="#">Calux</a></li>
+                        <li><a href="#">Accessoires</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous à notre newsletter pour recevoir nos offres spéciales et les nouveaux produits.</p>
+                    <div class="form-group">
+                        <input type="email" placeholder="Votre email" style="padding: 12px; width: 100%; border-radius: 5px; border: none; margin-top: 10px;">
+                    </div>
+                    <button class="submit-btn" style="width: 100%;">S'inscrire</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TALL BOIDE ET FRÈRE. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Votre Panier</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be added here -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0 GNF</span>
+            </div>
+            <button class="checkout-btn">Passer à la Caisse</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Produit ajouté au panier avec succès!
+    </div>
+
+    <script>
+        // iPhone products data
+        const iphoneProducts = [
+            {
+                id: 1,
+                name: "iPhone 14 Pro Max",
+                category: "iphone-pro",
+                price: 15000000,
+                originalPrice: 16000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone_14_Pro_iPhone_14_Pro_Max_deep_purple_220907_inline.jpg.large.jpg",
+                description: "Dernier iPhone avec écran Dynamic Island et caméra 48MP."
+            },
+            {
+                id: 2,
+                name: "iPhone 14 Pro",
+                category: "iphone-pro",
+                price: 13500000,
+                originalPrice: 14500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone_14_Pro_iPhone_14_Pro_Max_deep_purple_220907_inline.jpg.large.jpg",
+                description: "iPhone Pro avec écran Super Retina XDR et puce A16 Bionic."
+            },
+            {
+                id: 3,
+                name: "iPhone 14 Plus",
+                category: "iphone-standard",
+                price: 12000000,
+                originalPrice: 13000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone_14_Plus_02222023_inline.jpg.large.jpg",
+                description: "Grand écran de 6,7 pouces et autonomie exceptionnelle."
+            },
+            {
+                id: 4,
+                name: "iPhone 14",
+                category: "iphone-standard",
+                price: 11000000,
+                originalPrice: 12000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone_14_02222023_inline.jpg.large.jpg",
+                description: "iPhone performant avec puce A15 Bionic et autonomie améliorée."
+            },
+            {
+                id: 5,
+                name: "iPhone 13 Pro Max",
+                category: "iphone-pro",
+                price: 13000000,
+                originalPrice: 14000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-13_Pro_iPhone-13_Pro-Max_09142021_inline.jpg.large.jpg",
+                description: "iPhone Pro Max avec écran ProMotion 120Hz et triple caméra."
+            },
+            {
+                id: 6,
+                name: "iPhone 13 Pro",
+                category: "iphone-pro",
+                price: 11500000,
+                originalPrice: 12500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-13_Pro_iPhone-13_Pro-Max_09142021_inline.jpg.large.jpg",
+                description: "iPhone Pro avec écran OLED et système de caméra avancé."
+            },
+            {
+                id: 7,
+                name: "iPhone 13",
+                category: "iphone-standard",
+                price: 10000000,
+                originalPrice: 11000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-13_Pro_iPhone-13_Pro-Max_09142021_inline.jpg.large.jpg",
+                description: "iPhone performant avec puce A15 Bionic et autonomie améliorée."
+            },
+            {
+                id: 8,
+                name: "iPhone 13 mini",
+                category: "iphone-standard",
+                price: 9000000,
+                originalPrice: 10000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-13_mini_09142021_inline.jpg.large.jpg",
+                description: "Compact mais puissant avec écran de 5,4 pouces."
+            },
+            {
+                id: 9,
+                name: "iPhone 12 Pro Max",
+                category: "iphone-pro",
+                price: 9500000,
+                originalPrice: 10500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone12pro-iphone12promax_10132020_inline.jpg.large.jpg",
+                description: "iPhone Pro Max avec design plat et système de caméra Pro."
+            },
+            {
+                id: 10,
+                name: "iPhone 12 Pro",
+                category: "iphone-pro",
+                price: 8500000,
+                originalPrice: 9500000,
+                image: "极速https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone12pro-iphone12promax_10132020_inline.jpg.large.jpg",
+                description: "iPhone Pro avec design en acier inoxydable et écran OLED."
+            },
+            {
+                id: 11,
+                name: "iPhone 12",
+                category: "iphone-standard",
+                price: 7500000,
+                originalPrice: 8500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone12-iphone12mini_10132020_inline.jpg.large.jpg",
+                description: "iPhone 12 avec écran Super Retina XDR et 5G."
+            },
+            {
+                id: 12,
+                name: "iPhone 12 mini",
+                category: "iphone-standard",
+                price: 6500000,
+                originalPrice: 7500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone12-iphone12mini_10132020_inline.jpg.large.jpg",
+                description: "iPhone compact avec toutes les fonctionnalités de l'iPhone 12."
+            },
+            {
+                id: 13,
+                name: "iPhone SE (2022)",
+                category: "iphone-se",
+                price: 6000000,
+                originalPrice: 6500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-SE_3rd-gen_AVP_03082022_inline.jpg.large.jpg",
+                description: "iPhone abordable avec puce A15 Bionic et 5G."
+            },
+            {
+                id: 14,
+                name: "iPhone SE (2020)",
+                category: "iphone-se",
+                price: 4500000,
+                originalPrice: 5000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-SE_2nd-gen_AVP_04152020_inline.jpg.large.jpg",
+                description: "iPhone économique avec puce A13 Bionic et Touch ID."
+            },
+            {
+                id: 15,
+                name: "iPhone 11 Pro Max",
+                category: "iphone-pro",
+                price: 8500000,
+                originalPrice: 9500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-11-Pro-Max_09102019_inline.jpg.large.jpg",
+                description: "iPhone Pro Max avec triple caméra et autonomie prolongée."
+            },
+            {
+                id: 16,
+                name: "iPhone 11 Pro",
+                category: "iphone-pro",
+                price: 7500000,
+                originalPrice: 8500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-11-Pro_09102019_inline.jpg.large.jpg",
+                description: "iPhone Pro avec écran Super Retina XDR et triple caméra."
+            },
+            {
+                id: 17,
+                name: "iPhone 11",
+                category: "iphone-standard",
+                price: 6500000,
+                originalPrice: 7500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-11_09102019_inline.jpg.large.jpg",
+                description: "iPhone avec double caméra et autonomie toute la journée."
+            },
+            {
+                id: 18,
+                name: "iPhone XS Max",
+                category: "iphone-pro",
+                price: 5500000,
+                originalPrice: 6500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-XS-Max_09122018_inline.jpg.large.jpg",
+                description: "Grand écran de 6,5 pouces et puce A12 Bionic."
+            },
+            {
+                id: 19,
+                name: "iPhone XS",
+                category: "iphone-pro",
+                price: 5000000,
+                originalPrice: 6000000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-XS_09122018_inline.jpg.large.jpg",
+                description: "iPhone premium avec écran Super Retina et design en acier inoxydable."
+            },
+            {
+                id: 20,
+                name: "iPhone XR",
+                category: "iphone-standard",
+                price: 4500000,
+                originalPrice: 5500000,
+                image: "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-XR_09122018_inline.jpg.large.jpg",
+                description: "iPhone coloré avec écran Liquid Retina et puce A12 Bionic."
+            }
+        ];
+
+        // Samsung products data
+        const samsungProducts = [
+            {
+                id: 21,
+                name: "Samsung Galaxy S23 Ultra",
+                category: "samsung-s",
+                price: 14000000,
+                originalPrice: 15000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2302/gallery/fr-galaxy-s23-s918-sm-s918bzadeub-534862917?$650_519_PNG$",
+                description: "Smartphone Android premium avec S Pen et caméra 200MP."
+            },
+            {
+                id: 22,
+                name: "Samsung Galaxy S23+",
+                category: "samsung-s",
+                price: 12000000,
+                originalPrice: 13000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2302/gallery/fr-galaxy-s23-s916-sm-s916bzadeub-534862917?$650_519_PNG$",
+                description: "Écran Dynamic AMOLED 2X 6,6 pouces et processeur Snapdragon 8 Gen 2."
+            },
+            {
+                id: 23,
+                name: "Samsung Galaxy S23",
+                category: "samsung-s",
+                price: 10000000,
+                originalPrice: 11000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2302/gallery/fr-galaxy-s23-s911-sm-s911bzadeub-534862917?$650_519_PNG$",
+                description: "Compact et puissant avec triple caméra et batterie longue durée."
+            },
+            {
+                id: 24,
+                name: "Samsung Galaxy S22 Ultra",
+                category: "samsung-s",
+                price: 12000000,
+                originalPrice: 13000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2202/gallery/fr-galaxy-s22-s908-sm-s908bzadeub-534862917?$650_519_PNG$",
+                description: "Intègre le S Pen avec écran Dynamic AMOLED 2X 6,8 pouces."
+            },
+            {
+                id: 25,
+                name: "Samsung Galaxy S22+",
+                category: "samsung-s",
+                price: 9500000,
+                originalPrice: 10500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2202/gallery/fr-galaxy-s22-s906-sm-s906bzadeub-534862917?$650_519_PNG$",
+                description: "Écran 6,6 pouces et batterie 4500mAh pour une autonomie exceptionnelle."
+            },
+            {
+                id: 26,
+                name: "Samsung Galaxy S22",
+                category: "samsung-s",
+                price: 8000000,
+                originalPrice: 9000000,
+                image: "https://images.samsung.com/is/image/samsung/p6极速im/fr/2202/gallery/fr-galaxy-s22-s901-sm-s901bzadeub-534862917?$650_519_PNG$",
+                description: "Compact avec écran Dynamic AMOLED 2X 6,1 pouces."
+            },
+            {
+                id: 27,
+                name: "Samsung Galaxy S21 Ultra",
+                category: "samsung-s",
+                price: 9500000,
+                originalPrice: 10500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2101/gallery/fr-galaxy-s21-ultra-g998-sm-g998bzadeub-534862917?$650_519_PNG$",
+                description: "Appareil photo 108MP et compatibilité S Pen."
+            },
+            {
+                id: 28,
+                name: "Samsung Galaxy S21+",
+                category: "samsung-s",
+                price: 7500000,
+                originalPrice: 8500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2101/gallery/fr-galaxy-s21-plus-g996-sm-g996bzadeub-534862917?$650_519_PNG$",
+                description: "Écran 6,7 pouces et batterie 4800mAh."
+            },
+            {
+                id: 29,
+                name: "Samsung Galaxy S21",
+                category: "samsung-s",
+                price: 6500000,
+                originalPrice: 7500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2101/gallery/fr-galaxy-s21-g991-sm-g991bzadeub-534862917?$650_519_PNG$",
+                description: "Design contour-camera et processeur Exynos 2100."
+            },
+            {
+                id: 30,
+                name: "Samsung Galaxy Note 20 Ultra",
+                category: "samsung-note",
+                price: 12000000,
+                originalPrice: 13000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2008/gallery/fr-galaxy-note20-n981-sm-n981bzvdpha-335428331?$650_519_PNG$",
+                description: "Productivité maximale avec le S Pen et écran 120Hz."
+            },
+            {
+                id: 31,
+                name: "Samsung Galaxy Note 20",
+                category: "samsung-note",
+                price: 9500000,
+                originalPrice: 10500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2008/gallery/fr-galaxy-note20-n980-sm-n980bzvdpha-335428331?$650_519_PNG$",
+                description: "S Pen intégré et écran Dynamic AMOLED 2X."
+            },
+            {
+                id: 32,
+                name: "Samsung Galaxy Note 10+",
+                category: "samsung-note",
+                price: 7500000,
+                originalPrice: 8500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/1908/gallery/fr-galaxy-note10-plus-n975-sm-n975fzsdafr-335428331?$650_519_PNG$",
+                description: "Écran 6,8 pouces et S Pen avec gestures air."
+            },
+            {
+                id: 33,
+                name: "Samsung Galaxy Note 10",
+                category: "samsung-note",
+                price: 6500000,
+                originalPrice: 7500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/1908/gallery/fr-galaxy-note10-n970-sm-n970fzsdafr-335428331?$650_519_PNG$",
+                description: "Compact avec écran 6,3 pouces et S Pen."
+            },
+            {
+                id: 34,
+                name: "Samsung Galaxy Z Fold4",
+                category: "samsung-z",
+                price: 18000000,
+                originalPrice: 19000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2208/gallery/fr-galaxy-z-fold4-f936-sm-f936bzbfeau-534359139?$650_519_PNG$",
+                description: "Smartphone pliable avec écran principal de 7,6 pouces."
+            },
+            {
+                id: 35,
+                name: "Samsung Galaxy Z Flip4",
+                category: "samsung-z",
+                price: 12000000,
+                originalPrice: 13000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2208/gallery/fr-galaxy-z-flip4-f721-sm-f721bzbfeau-534359139?$650_519_PNG$",
+                description: "Smartphone pliable format compact avec écran personnalisable."
+            },
+            {
+                id: 36,
+                name: "Samsung Galaxy Z Fold3",
+                category: "samsung-z",
+                price: 15000000,
+                originalPrice: 16000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2108/gallery/fr-galaxy-z-fold3-f926-sm-f926bzbfeau-534359139?$650_519_PNG$",
+                description: "Pliable avec compatibilité S Pen et écran 120Hz."
+            },
+            {
+                id: 37,
+                name: "Samsung Galaxy Z Flip3",
+                category: "samsung-z",
+                price: 9500000,
+                originalPrice: 10500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2108/gallery/fr-galaxy-z-flip3-f711-sm-f711bzbfeau-534359139?$650_519_PNG$",
+                description: "Design compact pliable avec écran cover personnalisable."
+            },
+            {
+                id: 38,
+                name: "Samsung Galaxy A54",
+                category: "samsung-a",
+                price: 5000000,
+                originalPrice: 5500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2303/gallery/fr-galaxy-a54-5g-sm-a546-sm-a546elgcafr-534862814?$650_519_PNG$",
+                description: "Excellent milieu de gamme avec écran Super AMOLED 120Hz."
+            },
+            {
+                id: 39,
+                name: "Samsung Galaxy A34",
+                category: "samsung-a",
+                price: 4000000,
+                originalPrice: 4500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2303/gallery/fr-galaxy-a34-5g-sm-a346-sm-a346elgcafr-534862814?$650_519_PNG$",
+                description: "Écran 6,6 pouces et batterie 5000mAh."
+            },
+            {
+                id: 40,
+                name: "Samsung Galaxy A14",
+                category: "samsung-a",
+                price: 2500000,
+                originalPrice: 3000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2302/gallery/fr-galaxy-a14-a146-sm-a146bzadeub-534862814?$650_519_PNG$",
+                description: "Entrée de gamme avec écran 6,6 pouces et triple caméra."
+            },
+            {
+                id: 41,
+                name: "Samsung Galaxy A73",
+                category: "samsung-a",
+                price: 6000000,
+                originalPrice: 6500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2203/gallery/fr-galaxy-a73-5g-a736-sm-a736bzadeub-534862814?$650_519_PNG$",
+                description: "Quadruple caméra et écran Super AMOLED+ 6,7 pouces."
+            },
+            {
+                id: 42,
+                name: "Samsung Galaxy A53",
+                category: "samsung-a",
+                price: 4500000,
+                originalPrice: 5000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2203/gallery/fr-galaxy-a53-5g-a536-sm-a536bzadeub-534862814?$650_519_PNG$",
+                description: "Écran 120Hz et batterie 5000mAh."
+            },
+            {
+                id: 43,
+                name: "Samsung Galaxy A33",
+                category: "samsung-a",
+                price: 3500000,
+                originalPrice: 4000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2203/gallery/fr-galaxy-a33-5g-a336-sm-a336bzadeub-534862814?$650_519极速_PNG$",
+                description: "5G accessible avec écran 90Hz et quadruple caméra."
+            },
+            {
+                id: 44,
+                name: "Samsung Galaxy A13",
+                category: "samsung-a",
+                price: 2000000,
+                originalPrice: 2500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2201/gallery/fr-galaxy-a13-a135-sm-a135fzadeub-534862814?$650_519_PNG$",
+                description: "Quadruple caméra et batterie 5000mAh à prix abordable."
+            },
+            {
+                id: 45,
+                name: "Samsung Galaxy A72",
+                category: "samsung-a",
+                price: 5500000,
+                originalPrice: 6000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2103/gallery/fr-galaxy-a72-a725-sm-a725fzadeub-534862814?$650_519_PNG$",
+                description: "Quadruple caméra avec zoom optique 3x et écran Super AMOLED."
+            },
+            {
+                id: 46,
+                name: "Samsung Galaxy A52s",
+                category: "samsung-a",
+                price: 4000000,
+                originalPrice: 4500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2108/gallery/fr-galaxy-a52s-5g-a528-sm-a528bzadeub-534862814?$650_519_PNG$",
+                description: "Écran 120Hz et processeur Snapdragon 778G."
+            },
+            {
+                id: 47,
+                name: "Samsung Galaxy A52",
+                category: "samsung-a",
+                price: 3500000,
+                originalPrice: 4000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2103/gallery/fr-galaxy-a52-a525-sm-a525fzadeub-534862814?$650_519_PNG$",
+                description: "Écran Super AMOLED 90Hz et certification IP67."
+            },
+            {
+                id: 48,
+                name: "Samsung Galaxy A32",
+                category: "samsung-a",
+                price: 2500000,
+                originalPrice: 3000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2101/gallery/fr-galaxy-a32-a325-sm-a325fzadeub-534862814?$650_519_PNG$",
+                description: "Écran 90Hz et quadruple caméra à prix accessible."
+            },
+            {
+                id: 49,
+                name: "Samsung Galaxy A22",
+                category: "samsung-a",
+                price: 2000000,
+                originalPrice: 2500000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2106/gallery/fr-galaxy-a22-a225-sm-a225fzadeub-534862814?$650_519_PNG$",
+                description: "Quadruple caméra et batterie 5000mAh."
+            },
+            {
+                id: 50,
+                name: "Samsung Galaxy A12",
+                category: "samsung-a",
+                price: 1500000,
+                originalPrice: 2000000,
+                image: "https://images.samsung.com/is/image/samsung/p6pim/fr/2011/gallery/f极速r-galaxy-a12-a125-sm-a125fzadeub-534862814?$650_519_PNG$",
+                description: "Quadruple caméra et écran 6,5 pouces à petit prix."
+            }
+        ];
+
+        // Sample accessories data
+        const accessories = [
+            {
+                id: 101,
+                name: "Chargeur Oraimo 40W",
+                price: 250000,
+                image: "https://oraimo.com/medias/ORAN-C402-2.jpg?context=bWFzdGVyfHJvb3R8MTk0MjY0fGltYWdlL2pwZWd8aDg2L2hmZC8xMDA0MDYyNTAwNTE4Mi5qcGd8YzU2Y2M0YzY2Y2Q5YzA0Yz极速Q1M2Y1YzU1YzQ0NGYyM2U1YjY0YzI2YzY0NzQxNGQx极速YjU0Y2Y0ZDQ2Y2QzYg"
+            },
+            {
+                id: 102,
+                name: "Écouteurs Calux TWS",
+                price: 350000,
+                image: "https://www.caluxguinee.com/wp-content/uploads/2021/06/earbuds-tws.jpg"
+            },
+            {
+                id: 103,
+                name: "Power Bank Oraimo 20000mAh",
+                price: 450000,
+                image: "https://oraimo.com/medias/ORAN-P203D-2.jpg?context=bWFzdGVyfHJvb3R8MTc0Mzc0fGltYWdlL2pwZWd8aDkzL2hmZC8xMDA0MDYyNTAwNTE4Mi5qcGd8YzU2Y2M0YzY2Y2Q5YzA0YzQ1M2Y1YzU1YzQ0NGYyM2U1YjY0YzI2YzY0NzQxNGQxYjU0Y2Y0ZDQ2Y2QzYg"
+            },
+            {
+                id: 104,
+                name: "Coque iPhone 14 Pro Max",
+                price: 150000,
+                image: "https://oraimo.com/medias/ORAN-C314D-2.jpg?context=bWFzdGVyfHJvb3R8MTk0MjY0fGltYWdlL2pwZWd8aDg2L2hmZC8xMDA0MDYyNTAwNTE4Mi5qcGd8YzU2Y2M0Yz极速Y2Y2Q5YzA0YzQ1M2Y1YzU1YzQ0NGYyM2U1YjY0YzI2YzY0NzQxNGQxYjU0Y2Y0ZDQ2Y2极速QzYg"
+            },
+            {
+                id: 105,
+                name: "Écouteurs Bluetooth Oraimo",
+                price: 300000,
+                image: "https://oraimo.com/medias/ORAN-H101D-2.jpg?context=bWFzdGVyfHJvb3R8MTk0MjY0fGltYWdlL2pwZWd8aDg2L2hmZC8xMDA0MDYyNTAwNTE4Mi5qcGd8YzU2Y2M0YzY2Y2Q5YzA0YzQ1M2Y1YzU1YzQ0NGYyM2U1YjY0YzI2YzY0NzQxNGQxYjU0Y2Y0ZDQ2Y2QzYg"
+            },
+            {
+                id: 106,
+                name: "Montre Intelligente Calux",
+                price: 500000,
+                image: "https://www.caluxguinee.com/wp-content/uploads/2021/06/smart-watch.jpg"
+            }
+        ];
+
+        // Cart functionality
+        let cart = [];
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeModal = document.getElementById('closeModal');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const notification = document.getElementById('notification');
+
+        // Display iPhone products
+        function displayIphoneProducts(filter = 'iphone-all') {
+            const iphoneContainer = document.getElementById('iphoneContainer');
+            iphoneContainer.innerHTML = '';
+            
+            const filteredProducts = filter === 'iphone-all' 
+                ? iphoneProducts 
+                : iphoneProducts.filter(product => product.category === filter);
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" class="product-3d">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="price-comparison">
+                            <span class="original-price">${formatPrice(product.originalPrice)} GNF</span>
+                            <span class="product-price">${formatPrice(product.price)} GNF</span>
+                            <span class="discount-badge">-${discount}%</span>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star-half-alt active"></i>
+                        </div>
+                        <button class="buy-btn" data-id="${product.id}" data-type="iphone">Ajouter au Panier</button>
+                    </div>
+                `;
+                
+                iphoneContainer.appendChild(productCard);
+            });
+        }
+
+        // Display Samsung products
+        function displaySamsungProducts(filter = 'samsung-all') {
+            const samsungContainer = document.getElementById('samsungContainer');
+            samsungContainer.innerHTML = '';
+            
+            const filteredProducts = filter === 'samsung-all' 
+                ? samsungProducts 
+                : samsungProducts.filter(product => product.category === filter);
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" class="product-3d">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="price-comparison">
+                            <span class="original-price">${formatPrice(product.originalPrice)} GNF</span>
+                            <span class="product-price">${formatPrice(product.price)} GNF</span>
+                            <span class="discount-badge">-${discount}%</span>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star active"></i>
+                            <i class="fas fa-star-half-alt active"></i>
+                        </div>
+                        <button class="buy-btn" data-id="${product.id}" data-type="samsung">Ajouter au Panier</button>
+                    </div>
+                `;
+                
+                samsungContainer.appendChild(productCard);
+            });
+        }
+
+        // Display accessories
+        function displayAccessories() {
+            const accessoriesContainer = document.getElementById('accessoriesContainer');
+            accessoriesContainer.innerHTML = '';
+            
+            accessories.forEach(accessory => {
+                const accessoryCard = document.createElement('div');
+                accessoryCard.className = 'accessory-card';
+                
+                accessoryCard.innerHTML = `
+                    <div class="accessory-image">
+                        <img src="${accessory.image}" alt="${accessory.name}">
+                    </div>
+                    <div class="accessory-content">
+                        <h3 class="accessory-title">${accessory.name}</h3>
+                        <p class="accessory-price">${formatPrice(accessory.price)} GNF</p>
+                        <button class="buy-btn" data-id="${accessory.id}" data-type="accessory">Ajouter au Panier</button>
+                    </div>
+                `;
+                
+                accessoriesContainer.appendChild(accessoryCard);
+            });
+        }
+
+        // Format price with thousands separator
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // Add to cart
+        function addToCart(productId, type) {
+            let item;
+            
+            if (type === 'accessory') {
+                item = accessories.find(accessory => accessory.id === productId);
+            } else if (type === 'iphone') {
+                item = iphoneProducts.find(product => product.id === productId);
+            } else if (type === 'samsung') {
+                item = samsungProducts.find(product => product.id === productId);
+            }
+            
+            if (item) {
+                const existingItem = cart.find(cartItem => cartItem.id === item.id && cartItem.type === type);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        ...item,
+                        quantity: 1,
+                        type
+                    });
+                }
+                
+                updateCart();
+                showNotification();
+            }
+        }
+
+        // Update cart
+        function updateCart() {
+            cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${formatPrice(item.price)} GNF x ${item.quantity}</div>
+                    </div>
+                    <div class="cart-item-remove" data-id="${item.id}" data-type="${item.type}">
+                        <i class="fas fa-trash"></极速i>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `${formatPrice(total)} GNF`;
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.cart-item-remove').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.closest('.cart-item-remove').getAttribute('data-id'));
+                    const type = e.target.closest('.cart-item-remove').getAttribute('data-type');
+                    removeFromCart(id, type);
+                });
+            });
+        }
+
+        // Remove from cart
+        function removeFromCart(productId, type) {
+            cart = cart.filter(item => !(item.id === productId && item.type === type));
+            updateCart();
+        }
+
+        // Show notification
+        function showNotification() {
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            displayIphoneProducts();
+            displaySamsungProducts();
+            displayAccessories();
+            
+            // iPhone filter buttons
+            document.querySelectorAll('#iphone .filter-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    document.querySelectorAll('#iphone .filter-btn').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    const filter = e.target.getAttribute('data-filter');
+                    displayIphoneProducts(filter);
+                });
+            });
+            
+            // Samsung filter buttons
+            document.querySelectorAll('#samsung .filter-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    document.querySelectorAll('#samsung .filter-btn').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    const filter = e.target.getAttribute('data-filter');
+                    displaySamsungProducts(filter);
+                });
+            });
+            
+            // Add event listeners to buy buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('buy-btn')) {
+                    const id = parseInt(e.target.getAttribute('data-id'));
+                    const type = e.target.getAttribute('data-type');
+                    addToCart(id, type);
+                }
+            });
+            
+            // Cart modal
+            cartIcon.addEventListener('click', () => {
+                cartModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
